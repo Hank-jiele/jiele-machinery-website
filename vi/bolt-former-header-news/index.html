@@ -187,24 +187,27 @@
 
       <form style="display: grid; gap: 20px;">
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px;">
-          <div class="field"><label style="color: rgb(255, 255, 255);"><span class="sc-interp">Tên công ty *</span></label><input class="input" type="text" required="" placeholder="Công ty của bạn" tabindex="-1"></div>
-          <div class="field"><label style="color: rgb(255, 255, 255);"><span class="sc-interp">Người liên hệ *</span></label><input class="input" type="text" required="" placeholder="Tên của bạn" tabindex="-1"></div>
+          <div class="field"><label style="color: rgb(255, 255, 255);"><span class="sc-interp">Tên công ty *</span></label><input class="input" type="text" name="company" required="" placeholder="Công ty của bạn" tabindex="-1"></div>
+          <div class="field"><label style="color: rgb(255, 255, 255);"><span class="sc-interp">Người liên hệ *</span></label><input class="input" type="text" name="contact" required="" placeholder="Tên của bạn" tabindex="-1"></div>
         </div>
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px;">
-          <div class="field"><label style="color: rgb(255, 255, 255);"><span class="sc-interp">Quốc gia *</span></label><input class="input" type="text" required="" placeholder="Việt Nam / Thái Lan / …" tabindex="-1"></div>
-          <div class="field"><label style="color: rgb(255, 255, 255);"><span class="sc-interp">Email *</span></label><input class="input" type="email" required="" placeholder="name@company.com" tabindex="-1"></div>
+          <div class="field"><label style="color: rgb(255, 255, 255);"><span class="sc-interp">Quốc gia *</span></label><input class="input" type="text" name="country" required="" placeholder="Việt Nam / Thái Lan / …" tabindex="-1"></div>
+          <div class="field"><label style="color: rgb(255, 255, 255);"><span class="sc-interp">Email *</span></label><input class="input" type="email" name="email" required="" placeholder="name@company.com" tabindex="-1"></div>
         </div>
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px;">
-          <div class="field"><label style="color: rgb(255, 255, 255);"><span class="sc-interp">Điện thoại / WhatsApp</span></label><input class="input" type="tel" placeholder="+886 …" tabindex="-1"></div>
-          <div class="field"><label style="color: rgb(255, 255, 255);"><span class="sc-interp">Mẫu máy quan tâm</span></label><input class="input" type="text" placeholder="HS-13B-4D" tabindex="-1"></div>
+          <div class="field"><label style="color: rgb(255, 255, 255);"><span class="sc-interp">Điện thoại / WhatsApp</span></label><input class="input" type="tel" name="phone" placeholder="+886 …" tabindex="-1"></div>
+          <div class="field"><label style="color: rgb(255, 255, 255);"><span class="sc-interp">Mẫu máy quan tâm</span></label><input class="input" type="text" name="model" placeholder="HS-13B-4D" tabindex="-1"></div>
         </div>
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px;">
-          <div class="field"><label style="color: rgb(255, 255, 255);"><span class="sc-interp">Thông số chi tiết cần sản xuất</span></label><input class="input" type="text" placeholder="M8 × 45" tabindex="-1"></div>
-          <div class="field"><label style="color: rgb(255, 255, 255);"><span class="sc-interp">Sản lượng dự kiến mỗi tháng</span></label><input class="input" type="text" placeholder="3,000,000 pcs/month" tabindex="-1"></div>
+          <div class="field"><label style="color: rgb(255, 255, 255);"><span class="sc-interp">Thông số chi tiết cần sản xuất</span></label><input class="input" type="text" name="part" placeholder="M8 × 45" tabindex="-1"></div>
+          <div class="field"><label style="color: rgb(255, 255, 255);"><span class="sc-interp">Sản lượng dự kiến mỗi tháng</span></label><input class="input" type="text" name="volume" placeholder="3,000,000 pcs/month" tabindex="-1"></div>
         </div>
-        <div class="field"><label style="color: rgb(255, 255, 255);"><span class="sc-interp">Ghi chú</span></label><textarea class="input" rows="4" placeholder="…" tabindex="-1"></textarea></div>
+        <div class="field"><label style="color: rgb(255, 255, 255);"><span class="sc-interp">Ghi chú</span></label><textarea class="input" name="notes" rows="4" placeholder="…" tabindex="-1"></textarea></div>
+        <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="display: none;">
         <div style="display: flex; gap: 16px; align-items: center; flex-wrap: wrap;">
           <button type="submit" class="btn" style="background: var(--color-accent); border: 2px solid var(--color-accent); color: var(--jl-navy); font-weight: 700;" tabindex="-1"><span class="sc-interp">Gửi yêu cầu</span></button>
+          
+          
           
         </div>
       </form>
@@ -864,26 +867,33 @@
 
       <form style="display: grid; gap: 20px;" onSubmit="{{ onSubmit }}">
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px;">
-          <div class="field"><label style="color: #fff;">{{ t.fCompany }}</label><input class="input" type="text" required="required" placeholder="{{ t.phCompany }}"></div>
-          <div class="field"><label style="color: #fff;">{{ t.fContact }}</label><input class="input" type="text" required="required" placeholder="{{ t.phName }}"></div>
+          <div class="field"><label style="color: #fff;">{{ t.fCompany }}</label><input class="input" type="text" name="company" required="required" placeholder="{{ t.phCompany }}"></div>
+          <div class="field"><label style="color: #fff;">{{ t.fContact }}</label><input class="input" type="text" name="contact" required="required" placeholder="{{ t.phName }}"></div>
         </div>
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px;">
-          <div class="field"><label style="color: #fff;">{{ t.fCountry }}</label><input class="input" type="text" required="required" placeholder="{{ t.phCountry }}"></div>
-          <div class="field"><label style="color: #fff;">{{ t.fEmail }}</label><input class="input" type="email" required="required" placeholder="name@company.com"></div>
+          <div class="field"><label style="color: #fff;">{{ t.fCountry }}</label><input class="input" type="text" name="country" required="required" placeholder="{{ t.phCountry }}"></div>
+          <div class="field"><label style="color: #fff;">{{ t.fEmail }}</label><input class="input" type="email" name="email" required="required" placeholder="name@company.com"></div>
         </div>
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px;">
-          <div class="field"><label style="color: #fff;">{{ t.fPhone }}</label><input class="input" type="tel" placeholder="+886 …"></div>
-          <div class="field"><label style="color: #fff;">{{ t.fModel }}</label><input class="input" type="text" placeholder="HS-13B-4D"></div>
+          <div class="field"><label style="color: #fff;">{{ t.fPhone }}</label><input class="input" type="tel" name="phone" placeholder="+886 …"></div>
+          <div class="field"><label style="color: #fff;">{{ t.fModel }}</label><input class="input" type="text" name="model" placeholder="HS-13B-4D"></div>
         </div>
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px;">
-          <div class="field"><label style="color: #fff;">{{ t.fPart }}</label><input class="input" type="text" placeholder="M8 × 45"></div>
-          <div class="field"><label style="color: #fff;">{{ t.fVolume }}</label><input class="input" type="text" placeholder="3,000,000 pcs/month"></div>
+          <div class="field"><label style="color: #fff;">{{ t.fPart }}</label><input class="input" type="text" name="part" placeholder="M8 × 45"></div>
+          <div class="field"><label style="color: #fff;">{{ t.fVolume }}</label><input class="input" type="text" name="volume" placeholder="3,000,000 pcs/month"></div>
         </div>
-        <div class="field"><label style="color: #fff;">{{ t.fNotes }}</label><textarea class="input" rows="4" placeholder="…"></textarea></div>
+        <div class="field"><label style="color: #fff;">{{ t.fNotes }}</label><textarea class="input" name="notes" rows="4" placeholder="…"></textarea></div>
+        <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="display: none;">
         <div style="display: flex; gap: 16px; align-items: center; flex-wrap: wrap;">
           <button type="submit" class="btn" style="background: var(--color-accent); border: 2px solid var(--color-accent); color: var(--jl-navy); font-weight: 700;">{{ t.send }}</button>
+          <sc-if value="{{ sending }}" hint-placeholder-val="{{ false }}">
+            <span style="font-size: 15px;">{{ sendingMsg }}</span>
+          </sc-if>
           <sc-if value="{{ sent }}" hint-placeholder-val="{{ false }}">
             <span style="font-size: 15px;">{{ t.sentMsg }}</span>
+          </sc-if>
+          <sc-if value="{{ sendErr }}" hint-placeholder-val="{{ false }}">
+            <span role="alert" style="font-size: 15px; color: #ffd6d6;">{{ sendErrMsg }}</span>
           </sc-if>
         </div>
       </form>
@@ -2446,7 +2456,36 @@ class Component extends DCLogic {
         const offset = nav ? nav.offsetHeight : 0;
         window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - offset, behavior: "smooth" });
       },
-      onSubmit: function (e) { e.preventDefault(); self.setState({ sent: true }); },
+      onSubmit: function (e) {
+        e.preventDefault();
+        if (self.state.sending) return;
+        const form = e.target;
+        const fd = new FormData(form);
+        const g = function (k) { return String(fd.get(k) || "").trim(); };
+        if (g("_honey")) { self.setState({ sent: true }); return; }
+        const body = {
+          _subject: "JIELE website enquiry: " + g("company") + " (" + g("country") + ")",
+          _template: "table", _captcha: "false", _replyto: g("email"),
+          "Company": g("company"), "Contact person": g("contact"), "Country": g("country"), "Email": g("email"),
+          "Phone / WhatsApp": g("phone"), "Model of interest": g("model"), "Part specification": g("part"),
+          "Monthly volume": g("volume"), "Notes": g("notes"), "Site language": s.lang, "Page": window.location.href
+        };
+        self.setState({ sending: true, sent: false, sendErr: false });
+        fetch("https://formsubmit.co/ajax/hank.t@jiele-machinery.com", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "Accept": "application/json" },
+          body: JSON.stringify(body)
+        }).then(function (r) {
+          return r.json().catch(function () { return {}; }).then(function (j) {
+            if (!r.ok || String(j.success) === "false") throw new Error(j.message || "send failed");
+            self.setState({ sending: false, sent: true });
+            form.reset();
+          });
+        }).catch(function () { self.setState({ sending: false, sendErr: true }); });
+      },
+      sending: !!s.sending, sendErr: !!s.sendErr,
+      sendingMsg: ({"en": "Sending…", "zh": "送出中…", "ja": "送信中…", "vi": "Đang gửi…", "th": "กำลังส่ง…"})[s.lang] || "Sending…",
+      sendErrMsg: ({"en": "Sending failed. Please email us at hank.t@jiele-machinery.com.", "zh": "送出失敗，請直接來信 hank.t@jiele-machinery.com。", "ja": "送信できませんでした。hank.t@jiele-machinery.com までメールでご連絡ください。", "vi": "Gửi không thành công. Vui lòng email cho chúng tôi: hank.t@jiele-machinery.com.", "th": "ส่งไม่สำเร็จ กรุณาอีเมลถึง hank.t@jiele-machinery.com"})[s.lang] || ({"en": "Sending failed. Please email us at hank.t@jiele-machinery.com.", "zh": "送出失敗，請直接來信 hank.t@jiele-machinery.com。", "ja": "送信できませんでした。hank.t@jiele-machinery.com までメールでご連絡ください。", "vi": "Gửi không thành công. Vui lòng email cho chúng tôi: hank.t@jiele-machinery.com.", "th": "ส่งไม่สำเร็จ กรุณาอีเมลถึง hank.t@jiele-machinery.com"}).en,
       sent: s.sent,
 
       coreRows: t.coreRows.map(function (x) {
