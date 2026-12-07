@@ -2832,20 +2832,21 @@ class Component extends DCLogic {
         const g = function (k) { return String(fd.get(k) || "").trim(); };
         if (g("_honey")) { self.setState({ sent: true }); return; }
         const body = {
-          _subject: "JIELE website enquiry: " + g("company") + " (" + g("country") + ")",
-          _template: "table", _captcha: "false", _replyto: g("email"),
+          access_key: "8aa46ca4-8471-42cf-b67c-e02f19e44ec4",
+          subject: "JIELE website enquiry: " + g("company") + " (" + g("country") + ")",
+          from_name: "JIELE Website", replyto: g("email"), botcheck: "",
           "Company": g("company"), "Contact person": g("contact"), "Country": g("country"), "Email": g("email"),
           "Phone / WhatsApp": g("phone"), "Model of interest": g("model"), "Part specification": g("part"),
           "Monthly volume": g("volume"), "Notes": g("notes"), "Site language": s.lang, "Page": window.location.href
         };
         self.setState({ sending: true, sent: false, sendErr: false });
-        fetch("https://formsubmit.co/ajax/hank.t@jiele-machinery.com", {
+        fetch("https://api.web3forms.com/submit", {
           method: "POST",
           headers: { "Content-Type": "application/json", "Accept": "application/json" },
           body: JSON.stringify(body)
         }).then(function (r) {
           return r.json().catch(function () { return {}; }).then(function (j) {
-            if (!r.ok || String(j.success) === "false") throw new Error(j.message || "send failed");
+            if (!r.ok || j.success !== true) throw new Error(j.message || "send failed");
             self.setState({ sending: false, sent: true });
             form.reset();
           });
