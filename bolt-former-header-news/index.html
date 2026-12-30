@@ -483,34 +483,6 @@
   <sc-if value="{{ onHome }}" hint-placeholder-val="{{ true }}">
   <div>
 
-    <section style="border-bottom: 2px solid var(--color-divider);">
-      <div data-gallery="photos" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2px; background: var(--color-divider);">
-        <figure style="margin: 0;"><img src="assets/machine-studio.jpg" alt="JIELE" loading="lazy" style="display: block; width: 100%; height: 320px; object-fit: cover;"></figure>
-        <figure style="margin: 0;"><img src="assets/machine-2.jpg" alt="JIELE" loading="lazy" style="display: block; width: 100%; height: 320px; object-fit: cover;"></figure>
-        <figure style="margin: 0;"><img src="factory-1.jpg" alt="JIELE" loading="lazy" style="display: block; width: 100%; height: 320px; object-fit: cover;"></figure>
-        <figure style="margin: 0;"><img src="assets/machine-4.jpg" alt="JIELE" loading="lazy" style="display: block; width: 100%; height: 320px; object-fit: cover;"></figure>
-        <figure style="margin: 0;"><img src="factory-2.jpg" alt="JIELE" loading="lazy" style="display: block; width: 100%; height: 320px; object-fit: cover;"></figure>
-        <figure style="margin: 0;"><img src="factory-3.jpg" alt="JIELE" loading="lazy" style="display: block; width: 100%; height: 320px; object-fit: cover;"></figure>
-      </div>
-    </section>
-
-    <sc-if value="{{ showCustomerLogos }}" hint-placeholder-val="{{ true }}">
-    <section style="border-bottom: 2px solid var(--color-divider);">
-      <div style="max-width: 1240px; margin: 0 auto; padding: 72px clamp(20px, 5vw, 72px);">
-        <span style="display: block; font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-accent-700); margin: 0 0 12px;">{{ t.custKicker }}</span>
-        <p style="font-size: 15px; line-height: 1.85; margin: 0 0 44px; max-width: 44em; color: color-mix(in srgb, var(--color-text) 78%, transparent);">{{ t.custBody }}</p>
-        <div style="border-top: 2px solid var(--color-divider); border-bottom: 2px solid var(--color-divider); padding: 16px 0 6px;">
-          <iframe src="world-map.html" title="Global markets" loading="lazy" style="display: block; width: 100%; aspect-ratio: 1200 / 450; border: 0; background: var(--color-bg);"></iframe>
-        </div>
-        <div style="display: flex; flex-wrap: wrap; gap: 8px 10px; padding-top: 22px;">
-          <sc-for list="{{ marketList }}" as="m" hint-placeholder-count="11">
-            <span style="font-size: 13px; font-weight: 700; letter-spacing: 0.06em; padding: 6px 10px; border: 2px solid var(--color-divider); color: var(--jl-navy);">{{ m }}</span>
-          </sc-for>
-        </div>
-      </div>
-    </section>
-    </sc-if>
-
     <section id="expo" style="border-bottom: 2px solid var(--color-divider);">
       <div style="max-width: 1240px; margin: 0 auto; padding: 84px clamp(20px, 5vw, 72px);">
         <div style="display: flex; flex-wrap: wrap; gap: 24px 48px; align-items: flex-end; justify-content: space-between; margin: 0 0 44px;">
@@ -540,6 +512,34 @@
             </article>
           </sc-for>
         </div>
+      </div>
+    </section>
+
+    <sc-if value="{{ showCustomerLogos }}" hint-placeholder-val="{{ true }}">
+    <section style="border-bottom: 2px solid var(--color-divider);">
+      <div style="max-width: 1240px; margin: 0 auto; padding: 72px clamp(20px, 5vw, 72px);">
+        <span style="display: block; font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-accent-700); margin: 0 0 12px;">{{ t.custKicker }}</span>
+        <p style="font-size: 15px; line-height: 1.85; margin: 0 0 44px; max-width: 44em; color: color-mix(in srgb, var(--color-text) 78%, transparent);">{{ t.custBody }}</p>
+        <div style="border-top: 2px solid var(--color-divider); border-bottom: 2px solid var(--color-divider); padding: 16px 0 6px;">
+          <iframe src="world-map.html" title="Global markets" loading="lazy" style="display: block; width: 100%; aspect-ratio: 1200 / 450; border: 0; background: var(--color-bg);"></iframe>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px 10px; padding-top: 22px;">
+          <sc-for list="{{ marketList }}" as="m" hint-placeholder-count="11">
+            <span style="font-size: 13px; font-weight: 700; letter-spacing: 0.06em; padding: 6px 10px; border: 2px solid var(--color-divider); color: var(--jl-navy);">{{ m }}</span>
+          </sc-for>
+        </div>
+      </div>
+    </section>
+    </sc-if>
+
+    <section style="border-bottom: 2px solid var(--color-divider);">
+      <div data-gallery="photos" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2px; background: var(--color-divider);">
+        <figure style="margin: 0;"><img src="assets/machine-studio.jpg" alt="JIELE" loading="lazy" style="display: block; width: 100%; height: 320px; object-fit: cover;"></figure>
+        <figure style="margin: 0;"><img src="assets/machine-2.jpg" alt="JIELE" loading="lazy" style="display: block; width: 100%; height: 320px; object-fit: cover;"></figure>
+        <figure style="margin: 0;"><img src="factory-1.jpg" alt="JIELE" loading="lazy" style="display: block; width: 100%; height: 320px; object-fit: cover;"></figure>
+        <figure style="margin: 0;"><img src="assets/machine-4.jpg" alt="JIELE" loading="lazy" style="display: block; width: 100%; height: 320px; object-fit: cover;"></figure>
+        <figure style="margin: 0;"><img src="factory-2.jpg" alt="JIELE" loading="lazy" style="display: block; width: 100%; height: 320px; object-fit: cover;"></figure>
+        <figure style="margin: 0;"><img src="factory-3.jpg" alt="JIELE" loading="lazy" style="display: block; width: 100%; height: 320px; object-fit: cover;"></figure>
       </div>
     </section>
 
@@ -1313,7 +1313,7 @@ const STR = {
       ["04","符合人體工學的設計","Ergonomic operation","人性化設計，操作區域在機台側邊且高度僅約 120–130cm，工程師在做設備調整時不需彎腰，便利操作。","04"],
       ["05","電器箱整合機座","Integrated electrical cabinet","電器箱與機台整合，因機台的高穩定性與防震設計，不需擔心電器元件因搖晃受損，同時可節省大量佔地空間與線路外露。","05"],
     ],
-    custKicker: "銃售市場",
+    custKicker: "銷售市場",
     custBody: "從台灣出發，機台已交付至亞洲、歐洲與美洲的緊固件廠：日本、印度、泰國、印尼、馬來西亞、越南、土耳其、波蘭、德國、義大利與美國。",
     expoKicker: "展覽資訊", expoTitle: "下次見面，在展場。",
     expoName: "展覽名稱", expoPlace: "地點", expoPlaceVal: "城市・展館", expoDate: "日期", expoBooth: "攤位",
